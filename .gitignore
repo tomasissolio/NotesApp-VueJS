@@ -1,0 +1,32 @@
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+backend/.env.*
+!backend/.env.docker
+!backend/.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+start-project.sh
+docker-compose.yml
