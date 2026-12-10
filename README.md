@@ -20,7 +20,7 @@ El proyecto implementa las funcionalidades correspondientes a dos etapas de desa
 
 | Componente | Tecnología |
 | ---------- | ---------- |
-| Frontend | Vue.js |
+| Frontend | Vue.js + TypeScript |
 | Backend | NestJS |
 | Base de datos | PostgreSQL |
 | ORM | Prisma |
@@ -54,6 +54,7 @@ La persistencia de datos se implementa mediante PostgreSQL y Prisma ORM. No se u
 Desarrollado como una aplicación SPA utilizando las siguientes tecnologías:
 
 - **Vue 3:** framework para la construcción de interfaces de usuario.
+- **TypeScript:** lenguaje de programación que incorpora tipado estático y facilita el desarrollo y mantenimiento del código.
 - **Vue Router:** gestión de navegación y rutas.
 - **Vite:** herramienta de desarrollo y compilación.
 - **Axios:** comunicación HTTP con el backend.
@@ -99,6 +100,7 @@ La creación y evolución del esquema se gestionan mediante migraciones de Prism
 | ---------- | ------- |
 | Node.js | 22 |
 | Vue | 3.5.13 |
+| TypeScript | 5.8.3 |
 | Vue Router | 4.5.1 |
 | Vite | 6.3.3 |
 | Axios | 1.9.0 |
