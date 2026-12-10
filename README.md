@@ -1,257 +1,183 @@
-# Notes Application
+# Aplicación de Notas
 
-Full Stack Implementation Exercise – Ensolvers
+## Descripción general
 
-## Overview
+Esta aplicación permite gestionar notas y organizarlas mediante etiquetas, ofreciendo las funcionalidades necesarias para su creación, edición, eliminación, archivado y clasificación.
 
-This project implements **Phase 1** and **Phase 2** of the Ensolvers Full Stack Exercise.
+El proyecto implementa las funcionalidades correspondientes a dos etapas de desarrollo e incorpora una arquitectura **Single Page Application (SPA)**, compuesta por un frontend independiente y un backend que expone una API REST.
 
-The application allows users to:
+### Funcionalidades principales
 
-* Create notes
-* Edit notes
-* Delete notes
-* Archive notes
-* Unarchive notes
-* List active notes
-* List archived notes
-* Create tags
-* Edit tags
-* Delete tags
-* Add tags to notes
-* Remove tags from notes
-* Filter notes by tag
+- Crear, editar y eliminar notas.
+- Archivar y desarchivar notas.
+- Consultar notas activas y archivadas.
+- Crear, editar y eliminar etiquetas.
+- Asociar etiquetas a notas y eliminarlas de ellas.
+- Filtrar notas según las etiquetas asociadas.
+- Combinar filtros por etiqueta y estado de la nota.
 
-The application follows a **Single Page Application (SPA)** architecture:
+### Tecnologías principales
 
-* **Frontend:** Vue.js + Vite
-* **Backend:** NestJS REST API
-* **Database:** PostgreSQL
-* **ORM:** Prisma
+| Componente | Tecnología |
+| ---------- | ---------- |
+| Frontend | Vue.js |
+| Backend | NestJS |
+| Base de datos | PostgreSQL |
+| ORM | Prisma |
 
-Data persistence is implemented using PostgreSQL and Prisma ORM. No in-memory storage or mocks are used.
+La persistencia de datos se implementa mediante PostgreSQL y Prisma ORM. No se utilizan mecanismos de almacenamiento en memoria ni datos simulados (*mocks*).
 
 ---
 
-## Project Structure
+## Estructura del proyecto
 
 ```text
 .
 ├── backend
 │   ├── src
 │   ├── prisma
-│   ├── Dockerfile
 │   └── package.json
 │
 ├── frontend
 │   ├── src
-│   ├── Dockerfile
 │   └── package.json
 │
-├── docker-compose.yml
-├── start-project.sh
 └── README.md
 ```
 
 ---
 
-## Architecture
+## Arquitectura
 
 ### Frontend
 
-* Vue 3
-* Vue Router
-* Vite
-* Axios
+Desarrollado como una aplicación SPA utilizando las siguientes tecnologías:
 
-The frontend is a standalone SPA that communicates with the backend through REST endpoints.
+- **Vue 3:** framework para la construcción de interfaces de usuario.
+- **Vue Router:** gestión de navegación y rutas.
+- **Vite:** herramienta de desarrollo y compilación.
+- **Axios:** comunicación HTTP con el backend.
 
-### Backend
-
-The backend is implemented using NestJS and follows a layered architecture:
-
-* Controllers
-* Services
-* Repositories
-* Domain Entities
-
-The backend exposes REST endpoints consumed by the frontend.
-
-### Database
-
-* PostgreSQL 17
-* Prisma ORM
-
-Database schema creation and migrations are handled automatically through Prisma migrations.
-
----
-
-## Runtime Requirements
-
-The application is containerized using Docker.
-
-### Required Software
-
-| Tool           | Version       |
-| -------------- | ------------- |
-| Docker         | 28.x or newer |
-| Docker Compose | 2.x or newer  |
-
----
-
-## Technology Stack
+El frontend es una aplicación independiente que consume los servicios del backend a través de endpoints REST.
 
 ### Backend
 
-| Technology                         | Version |
-| ---------------------------------- | ------- |
-| Node.js                            | 22      |
-| NestJS                             | 11.0.1  |
-| Prisma                             | 6.19.3  |
-| PostgreSQL Driver (@prisma/client) | 6.19.3  |
+Desarrollado con NestJS, siguiendo una arquitectura en capas que separa las responsabilidades de la aplicación:
 
-### Frontend
+- **Controllers:** reciben y gestionan las solicitudes HTTP.
+- **Services:** implementan la lógica de aplicación.
+- **Repositories:** encapsulan el acceso y la persistencia de datos.
+- **Domain Entities:** representan los conceptos y entidades principales del dominio.
 
-| Technology | Version |
+El backend expone una API REST que permite al frontend acceder a las funcionalidades de la aplicación.
+
+### Base de datos
+
+La persistencia se implementa mediante:
+
+- **PostgreSQL 17:** sistema de gestión de bases de datos relacional.
+- **Prisma ORM:** herramienta de acceso a datos y gestión del esquema de base de datos.
+
+La creación y evolución del esquema se gestionan mediante migraciones de Prisma.
+
+---
+
+## Stack tecnológico
+
+### Backend
+
+| Tecnología | Versión |
 | ---------- | ------- |
-| Node.js    | 22      |
-| Vue        | 3.5.13  |
-| Vue Router | 4.5.1   |
-| Vite       | 6.3.3   |
-| Axios      | 1.9.0   |
-
-### Database
-
-| Technology | Version |
-| ---------- | ------- |
-| PostgreSQL | 17      |
-
----
-
-## Running the Application
-
-### Linux / macOS
-
-Grant execution permissions:
-
-```bash
-chmod +x start-project.sh
-```
-
-Run:
-
-```bash
-./start-project.sh
-```
-
-### Alternative
-
-The application can also be started directly with Docker Compose:
-
-```bash
-docker compose up --build
-```
-
----
-
-## Application URLs
-
-After startup:
+| Node.js | 22 |
+| NestJS | 11.0.1 |
+| Prisma | 6.19.3 |
+| @prisma/client | 6.19.3 |
 
 ### Frontend
 
-```text
-http://localhost:5173
-```
+| Tecnología | Versión |
+| ---------- | ------- |
+| Node.js | 22 |
+| Vue | 3.5.13 |
+| Vue Router | 4.5.1 |
+| Vite | 6.3.3 |
+| Axios | 1.9.0 |
 
-### Backend
+### Base de datos
 
-```text
-http://localhost:3000
-```
-
----
-
-## Database
-
-The PostgreSQL database is automatically created and initialized by Docker Compose.
-
-Prisma migrations are automatically applied during backend startup.
-
-Database configuration:
-
-```text
-Database: notesdb
-Engine: PostgreSQL 17
-ORM: Prisma
-```
+| Tecnología | Versión |
+| ---------- | ------- |
+| PostgreSQL | 17 |
 
 ---
 
-## Implemented User Stories (Phase 1)
+## Despliegue
 
-### Notes Management
+La aplicación se encuentra desplegada utilizando servicios de infraestructura en la nube:
 
-* Create notes
-* Edit notes
-* Delete notes
+| Componente | Plataforma | Tecnología |
+| ---------- | ---------- | ---------- |
+| Frontend | Vercel | Vue.js |
+| Backend | Render | NestJS |
+| Base de datos | Neon | PostgreSQL |
 
-### Note Status
-
-* Archive notes
-* Unarchive notes
-
-### Listing
-
-* List active notes
-* List archived notes
+Los servicios de backend y base de datos tienen acceso restringido y no se encuentran disponibles para usuarios externos.
 
 ---
 
-## Implemented User Stories (Phase 2)
+## Funcionalidades implementadas
 
-### Tags Management
+### Gestión de notas
 
-* Create tags
-* Edit tags
-* Delete tags
+- Creación de notas.
+- Edición de notas existentes.
+- Eliminación de notas.
 
-### Note-Tag Association
+### Gestión de estados
 
-* Add tags to notes
-* Remove tags from notes
+- Archivado de notas.
+- Desarchivado de notas.
 
-### Filtering
+### Listado de notas
 
-* Filter notes by tag
-* Combine tag filter with active/archived filter
+- Visualización de notas activas.
+- Visualización de notas archivadas.
+
+### Gestión de etiquetas
+
+- Creación de etiquetas.
+- Edición de etiquetas existentes.
+- Eliminación de etiquetas.
+
+### Asociación entre notas y etiquetas
+
+- Asociación de una o varias etiquetas a una nota.
+- Eliminación de etiquetas asociadas a una nota.
+
+### Filtrado
+
+- Filtrado de notas por etiqueta.
+- Combinación del filtro por etiqueta con el estado de la nota (activa o archivada).
 
 ---
 
-## Authentication
+## Autenticación
 
-This application does not implement authentication.
-
-No login screen is required to use the application.
+La aplicación no implementa mecanismos de autenticación. No es necesario iniciar sesión para acceder a sus funcionalidades.
 
 ---
 
-## Live Deployment
+## Consideraciones adicionales
 
-A live deployment is not included in this submission.
+- El frontend y el backend se encuentran desacoplados y se comunican mediante una API REST.
+- La información se almacena de forma persistente en PostgreSQL.
+- La gestión del acceso a datos y de las migraciones se realiza mediante Prisma ORM.
+- La solución contempla las funcionalidades de gestión de notas y etiquetas, incluyendo su asociación y los mecanismos de filtrado correspondientes.
 
 ---
 
-## Notes
+## Disponibilidad
 
-The application is fully containerized.
+El código fuente del proyecto se encuentra disponible públicamente en este repositorio.
 
-Running Docker Compose automatically:
-
-1. Starts PostgreSQL.
-2. Creates the database.
-3. Applies Prisma migrations.
-4. Starts the NestJS backend.
-5. Starts the Vue frontend.
-
-No additional setup steps are required.
+La infraestructura desplegada se utiliza para alojar la instancia de la aplicación, pero el acceso a los servicios de backend y base de datos está restringido al autor del proyecto. Por este motivo, la aplicación no se encuentra disponible para su utilización por parte de terceros.
